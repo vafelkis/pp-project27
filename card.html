@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%NAME%%</title>
+<style>
+  :root {
+    --mc-0: #000000;
+    --mc-1: #0000AA;
+    --mc-2: #00AA00;
+    --mc-3: #00AAAA;
+    --mc-4: #AA0000;
+    --mc-5: #AA00AA;
+    --mc-6: #FFAA00;
+    --mc-7: #AAAAAA;
+    --mc-8: #555555;
+    --mc-9: #5555FF;
+    --mc-a: #55FF55;
+    --mc-b: #55FFFF;
+    --mc-c: #FF5555;
+    --mc-d: #FF55FF;
+    --mc-e: #FFFF55;
+    --mc-f: #FFFFFF;
+  }
+  .mc-0 { color: var(--mc-0); }
+  .mc-1 { color: var(--mc-1); }
+  .mc-2 { color: var(--mc-2); }
+  .mc-3 { color: var(--mc-3); }
+  .mc-4 { color: var(--mc-4); }
+  .mc-5 { color: var(--mc-5); }
+  .mc-6 { color: var(--mc-6); }
+  .mc-7 { color: var(--mc-7); }
+  .mc-8 { color: var(--mc-8); }
+  .mc-9 { color: var(--mc-9); }
+  .mc-a { color: var(--mc-a); }
+  .mc-b { color: var(--mc-b); }
+  .mc-c { color: var(--mc-c); }
+  .mc-d { color: var(--mc-d); }
+  .mc-e { color: var(--mc-e); }
+  .mc-f { color: var(--mc-f); }
+
+  * { box-sizing: border-box; font-family: "MC" !important; color:white; text-shadow: 2px 2px black !important;}
+  @font-face {
+  font-family: "MC";
+  ascent-override: 50%;
+  descent-override: 5%;
+  line-gap-override: 0%;
+  src: url("cmhc.ttf") format("truetype");
+}
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    background: #000000;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .id-card {
+    width: 400px;
+    height: min-content;
+    background: url("endstone.jpg");
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .id-header {
+    padding: 14px 20px;
+    background: #000000b4;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    border-bottom: 1px solid #000000be;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .id-header span:last-child {
+    font-weight: 400;
+    opacity: .7;
+  }
+  .id-body {
+    display: flex;
+    gap: 16px;
+    background:rgba(0, 0, 0, 0.584);
+    padding: 20px;
+  }
+  .id-photo {
+    flex: 0 0 96px;
+    width: 96px;
+    height: 120px;
+    object-fit: cover;
+    background: #0000004d;
+    border: solid 2px black;
+  }
+  .id-details {
+    flex: 1;
+    min-width: 0;
+  }
+  .id-name {
+    margin: 0 0 2px;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .id-role {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .id-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 16px;
+    padding: 4px 0;
+    border-top: 1px solid #00000067;
+    border-bottom: 1px solid #00000067;
+
+  }
+  .id-row .label {
+    color: #948aa3;
+    flex: 0 0 auto;
+  }
+  .id-row .value {
+    font-weight: 600;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .id-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background: #000000ae;
+    border-top: 1px solid #000000be;
+    font-size: 15px;
+  }
+  .id-code {
+    font-family: "Courier New", monospace;
+    font-weight: 700;
+    letter-spacing: .05em;
+  }
+</style>
+</head>
+<body>
+
+  <div class="id-card">
+    <div class="id-header">
+      <span>%%ORG%%</span>
+      <span>%%CARD_TYPE%%</span>
+    </div>
+
+    <div class="id-body">
+      <img class="id-photo" src="%%PHOTO%%" alt="%%NAME%%">
+      <div class="id-details">
+        <h2 class="id-name %%COLOR%%">%%NAME%%</h2>
+        <p class="id-role">%%DESC%%</p>
+        <div class="id-row"><span class="label">ID</span><span class="value">%%ID%%</span></div>
+        <div class="id-row"><span class="label">Role</span><span class="value">%%ROLE%%</span></div>
+        <div class="id-row"><span class="label">Since</span><span class="value">%%SINCE%%</span></div>
+      </div>
+    </div>
+
+    <div class="id-footer">
+      <span>Valid until %%EXPIRY%%</span>
+      <span class="id-code">%%CODE%%</span>
+    </div>
+  </div>
+
+<script>
+(function () {
+  var fallback = {
+    ORG: "Procedural Programming Project ID",
+    CARD_TYPE: "ID Card",
+    PHOTO: "photo.jpg",
+    NAME: "Karolis Struckus",
+    COLOR: "mc-e",
+    ROLE: "Member",
+    ID: "000000",
+    SINCE: "2026",
+    EXPIRY: "2030",
+    DESC: "Software Engineer, Vilnius University",
+    CODE: "0000"
+  };
+
+  var token = /%%([A-Z_]+)%%/g;
+
+  function fill(str) {
+    return str.replace(token, function (match, key) {
+      return Object.prototype.hasOwnProperty.call(fallback, key)
+        ? fallback[key]
+        : match;
+    });
+  }
+
+  function walk(node) {
+    if (node.nodeType === 3) {
+      if (node.nodeValue.indexOf("%%") !== -1) node.nodeValue = fill(node.nodeValue);
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    for (var i = 0; i < node.attributes.length; i++) {
+      var attr = node.attributes[i];
+      if (attr.value.indexOf("%%") !== -1) attr.value = fill(attr.value);
+    }
+    for (var child = node.firstChild; child; child = child.nextSibling) walk(child);
+  }
+
+  function run() {
+    document.title = fill(document.title);
+    walk(document.body);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", run);
+  } else {
+    run();
+  }
+})();
+</script>
+
+</body>
+</html>
